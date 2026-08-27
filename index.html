@@ -1,0 +1,1555 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0307" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Happy Raksha Bandhan | Festive Surprise & Card</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary-gold: #ffd700;
+      --primary-saffron: #ff9933;
+      --card-border: #ffd700;
+      --bg-gradient: radial-gradient(circle at 50% 12%, #4a0d1a 0%, #20040a 60%, #0d0104 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg-gradient);
+      color: #fdf0d5;
+      font-family: 'Outfit', 'Segoe UI Emoji', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Symbol', sans-serif;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: max(0.8rem, env(safe-area-inset-top)) 0.8rem max(1.5rem, env(safe-area-inset-bottom));
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      transition: background 0.3s ease;
+    }
+
+    /* Falling Golden Petals */
+    .falling-petal {
+      position: fixed;
+      width: 12px;
+      height: 16px;
+      border-radius: 50% 0 50% 50%;
+      background: radial-gradient(circle, #ff9933, #e65100);
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 1;
+      animation: petalDrop linear infinite;
+    }
+
+    @keyframes petalDrop {
+      0% { top: -10%; transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(18px) rotate(180deg); }
+      100% { top: 110%; transform: translateX(-15px) rotate(360deg); }
+    }
+
+    /* Top App Header */
+    .app-header {
+      text-align: center;
+      margin-bottom: 0.75rem;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .main-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(1.6rem, 6.5vw, 2.3rem);
+      color: var(--primary-gold);
+      text-shadow: 0 2px 12px rgba(0,0,0,0.9), 0 0 20px rgba(255,215,0,0.5);
+      margin-bottom: 0.15rem;
+      line-height: 1.2;
+    }
+
+    .sub-title {
+      font-size: 0.86rem;
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+      letter-spacing: 0.2px;
+    }
+
+    /* Phone Stage Container */
+    .phone-stage {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      margin: 0 auto;
+    }
+
+    /* 1. INITIAL UNBOXING SCREEN */
+    .unbox-hero-screen {
+      width: 100%;
+      min-height: calc(78vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      min-height: calc(78dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: rgba(22, 4, 9, 0.68);
+      border: 2px solid var(--primary-gold);
+      border-radius: 28px;
+      padding: 2rem 1.4rem;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.85), 0 0 25px rgba(255, 215, 0, 0.25);
+      position: relative;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .unbox-hero-screen.hidden {
+      display: none;
+    }
+
+    .gift-aura-glow {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.35) 0%, rgba(255, 153, 51, 0) 70%);
+      pointer-events: none;
+      animation: auraPulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+
+    .gift-hint-banner {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-gold);
+      margin-bottom: 1.6rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 15px rgba(255, 215, 0, 0.7);
+      animation: pulseGlow 1.8s infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      z-index: 2;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .gift-box {
+      width: 130px;
+      height: 130px;
+      position: relative;
+      cursor: pointer;
+      z-index: 2;
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .gift-box:active {
+      transform: scale(0.94);
+    }
+
+    .box-lid {
+      width: 144px;
+      height: 34px;
+      background: linear-gradient(135deg, #e60026, #800014);
+      border: 2px solid var(--primary-gold);
+      border-radius: 9px;
+      position: absolute;
+      top: 0;
+      left: -7px;
+      z-index: 3;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.65);
+      transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+    }
+
+    .box-bow {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
+    }
+
+    .box-base {
+      width: 130px;
+      height: 104px;
+      background: linear-gradient(135deg, #b7094c, #590d22);
+      border: 2px solid var(--primary-gold);
+      border-radius: 9px;
+      position: absolute;
+      bottom: 0;
+      overflow: hidden;
+      box-shadow: inset 0 0 16px rgba(0,0,0,0.5);
+    }
+
+    .box-ribbon {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 100%;
+      background: var(--primary-gold);
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+    }
+
+    .gift-box.opened .box-lid {
+      transform: translateY(-70px) rotate(-25deg) scale(0.8);
+      opacity: 0;
+    }
+
+    .tap-action-badge {
+      margin-top: 1.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 215, 0, 0.2);
+      border: 1.5px solid var(--primary-gold);
+      color: var(--primary-gold);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 1.2rem;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      z-index: 2;
+    }
+
+    /* 2. REVEALED IMMERSIVE MOBILE CARD */
+    .mobile-greeting-card {
+      display: none;
+      width: 100%;
+      background: rgba(22, 4, 9, 0.72);
+      border: 2px solid var(--primary-gold);
+      border-radius: 26px;
+      padding: 1.4rem 1.2rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.88), 0 0 25px rgba(255, 215, 0, 0.25);
+      position: relative;
+    }
+
+    .mobile-greeting-card.show {
+      display: block;
+      animation: mobilePopIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes mobilePopIn {
+      0% {
+        transform: scale(0.7) translateY(30px);
+        opacity: 0;
+      }
+      75% {
+        transform: scale(1.02) translateY(-4px);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Grand Festive Wish Banner */
+    .wish-banner-box {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(255, 153, 51, 0.3));
+      border: 1.5px solid var(--primary-gold);
+      border-radius: 18px;
+      padding: 1.1rem 0.9rem;
+      margin-bottom: 0.95rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .wish-banner-emoji {
+      font-size: 2.2rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      animation: bounceEmoji 1.5s infinite ease-in-out;
+    }
+
+    @keyframes bounceEmoji {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .wish-banner-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--primary-gold);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 15px rgba(255, 215, 0, 0.6);
+      margin-bottom: 0.25rem;
+      line-height: 1.25;
+    }
+
+    .wish-banner-sub {
+      font-size: 0.88rem;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+      opacity: 0.98;
+    }
+
+    /* Sibling Names */
+    .names-section {
+      margin-bottom: 0.8rem;
+    }
+
+    .to-name-text {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.15rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.9), 0 0 10px rgba(255, 215, 0, 0.4);
+    }
+
+    .from-name-text {
+      font-size: 0.98rem;
+      color: var(--primary-gold);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+    }
+
+    /* Rakhi Artwork */
+    .rakhi-vector-wrap {
+      margin: 0.5rem auto 0.9rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .rakhi-vector-svg {
+      width: 100%;
+      max-width: 220px;
+      height: 54px;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.85));
+    }
+
+    /* Sibling Quote Card */
+    .quote-box-wrap {
+      background: rgba(0, 0, 0, 0.55);
+      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      border-radius: 16px;
+      padding: 1.1rem 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    }
+
+    .quote-box-text {
+      font-size: 0.94rem;
+      font-style: italic;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+      line-height: 1.5;
+      font-family: Georgia, serif;
+    }
+
+    .btn-change-quote-act {
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid var(--primary-gold);
+      color: var(--primary-gold);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+    }
+
+    .btn-change-quote-act:active {
+      background: rgba(255, 215, 0, 0.3);
+    }
+
+    /* PRIMARY CALL-TO-ACTION RIGHT AFTER QUOTES */
+    .btn-primary-create {
+      background: linear-gradient(135deg, #d90429, #ef233c);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      min-height: 52px;
+      border-radius: 16px;
+      border: 2px solid var(--primary-gold);
+      box-shadow: 0 6px 22px rgba(217, 4, 41, 0.5), 0 0 12px rgba(255,215,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      cursor: pointer;
+      margin-bottom: 1rem;
+      transition: transform 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary-create:active {
+      transform: scale(0.96);
+    }
+
+    /* Sharing Actions Stack */
+    .actions-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      width: 100%;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .app-btn {
+      border: none;
+      border-radius: 14px;
+      min-height: 48px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: transform 0.15s ease;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .app-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* HERO BUTTON: WHATSAPP */
+    .btn-share-wa-hero {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      min-height: 52px;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-share-multi {
+      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(0, 180, 216, 0.35);
+      font-size: 0.88rem;
+    }
+
+    .btn-copy-url {
+      background: linear-gradient(135deg, #ffd700, #ff9933);
+      color: #1a0307;
+      box-shadow: 0 4px 14px rgba(255, 215, 0, 0.3);
+      font-size: 0.88rem;
+    }
+
+    .btn-download-png {
+      background: rgba(0, 0, 0, 0.55);
+      border: 1.5px solid var(--primary-gold);
+      color: var(--primary-gold);
+      font-size: 0.92rem;
+    }
+
+    /* Replay Link */
+    .replay-link-btn {
+      background: transparent;
+      border: none;
+      color: #ffd700;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 0.7rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      text-decoration: underline;
+    }
+
+    /* Mobile Modal Base */
+    .sheet-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 9999;
+      padding: 0;
+    }
+
+    @media (min-width: 480px) {
+      .sheet-backdrop {
+        align-items: center;
+        padding: 1rem;
+      }
+    }
+
+    .sheet-backdrop.active {
+      display: flex;
+    }
+
+    /* Clean, fully scrollable modal */
+    .sheet-card {
+      background: #25060f;
+      border: 2px solid var(--primary-gold);
+      border-radius: 26px 26px 0 0;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 1.3rem 1.2rem 2.2rem;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.95);
+      position: relative;
+      animation: slideUpSheet 0.25s ease forwards;
+    }
+
+    @media (min-width: 480px) {
+      .sheet-card {
+        border-radius: 22px;
+      }
+    }
+
+    @keyframes slideUpSheet {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-close-btn {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid var(--primary-gold);
+      color: #fff;
+      font-size: 1.2rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .sheet-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      color: var(--primary-gold);
+      font-size: 1.25rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      padding-right: 28px;
+    }
+
+    .form-group-item {
+      margin-bottom: 0.9rem;
+      text-align: left;
+    }
+
+    .form-group-item label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fdf0d5;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-text-input, .form-textarea-input {
+      width: 100%;
+      background: rgba(10, 2, 5, 0.9);
+      border: 1.5px solid rgba(255, 215, 0, 0.4);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+
+    .form-text-input:focus, .form-textarea-input:focus {
+      outline: none;
+      border-color: var(--primary-gold);
+    }
+
+    /* Background Themes Picker */
+    .bg-presets-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .bg-preset-btn {
+      height: 42px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+      transition: all 0.2s ease;
+    }
+
+    .bg-preset-btn.active {
+      border-color: #ffd700;
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+    }
+
+    .bg-p1 { background: radial-gradient(circle, #4a0d1a, #1a0307); }
+    .bg-p2 { background: radial-gradient(circle, #e65100, #3e1b00); }
+    .bg-p3 { background: radial-gradient(circle, #1a1a40, #090919); }
+    .bg-p4 { background: radial-gradient(circle, #590d22, #800f2f); }
+
+    .upload-touch-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: rgba(255, 215, 0, 0.18);
+      border: 1.5px dashed var(--primary-gold);
+      padding: 0.75rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--primary-gold);
+      min-height: 48px;
+    }
+
+    .upload-touch-btn:active {
+      background: rgba(255, 215, 0, 0.3);
+    }
+
+    /* Popular Social Sharing Apps Sheet (Instagram, Snapchat, Facebook, SMS) */
+    .share-apps-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 1rem 0 0.8rem;
+    }
+
+    .share-app-pill {
+      border: none;
+      color: #ffffff;
+      padding: 0.9rem 0.8rem;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      transition: transform 0.15s ease;
+    }
+
+    .share-app-pill:active {
+      transform: scale(0.95);
+    }
+
+    .pill-insta {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+    }
+
+    .pill-snap {
+      background: linear-gradient(135deg, #fffc00, #f7b731);
+      color: #111111;
+    }
+
+    .pill-fb {
+      background: linear-gradient(135deg, #1877f2, #0d5cb6);
+    }
+
+    .pill-sms {
+      background: linear-gradient(135deg, #ff9933, #e65100);
+    }
+
+    /* Image Download Preview Modal */
+    .image-preview-modal-card {
+      background: #25060f;
+      border: 2px solid var(--primary-gold);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.4rem 1.2rem 1.8rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .image-preview-element {
+      width: 100%;
+      max-height: 52vh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid var(--primary-gold);
+      margin: 0.8rem 0;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.8);
+      background: #000;
+    }
+
+    /* Toast */
+    #toast-msg {
+      position: fixed;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1a0307;
+      color: #ffd700;
+      border: 1.5px solid #ffd700;
+      border-radius: 30px;
+      padding: 11px 24px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+      z-index: 10000;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      width: max-content;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    #toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Falling Flower Petals -->
+  <div id="petals-container" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <h1 class="main-title">Happy Raksha Bandhan</h1>
+    <p class="sub-title">Celebrating eternal love, laughter &amp; sibling protection &#x2764;&#xFE0F;</p>
+  </header>
+
+  <!-- Mobile Stage View -->
+  <main class="phone-stage">
+
+    <!-- 1. INITIAL UNBOXING HERO -->
+    <div id="unbox-hero-screen" class="unbox-hero-screen">
+      <div class="gift-aura-glow"></div>
+
+      <div class="gift-hint-banner">
+        <span>&#x1F381;</span> Tap Gift Box to Unbox Surprise! <span>&#x1F447;</span>
+      </div>
+
+      <div id="interactive-gift-box" class="gift-box" title="Tap to open your surprise!">
+        <div class="box-lid">
+          <div class="box-bow">&#x1F380;</div>
+        </div>
+        <div class="box-base">
+          <div class="box-ribbon"></div>
+        </div>
+      </div>
+
+      <div class="tap-action-badge">
+        <span>&#x2728;</span> Tap anywhere on the box
+      </div>
+    </div>
+
+    <!-- 2. REVEALED WISH & CARD -->
+    <div id="mobile-greeting-card" class="mobile-greeting-card">
+      
+      <!-- Pop-out Grand Wish Banner -->
+      <div class="wish-banner-box">
+        <div class="wish-banner-emoji">&#x1F389; &#x1FA98; &#x1F496;</div>
+        <h2 class="wish-banner-title">Wishing You a Very Happy Raksha Bandhan!</h2>
+        <p class="wish-banner-sub">May our sibling bond stay blessed with infinite joy, safety &amp; sweetness!</p>
+      </div>
+
+      <!-- Sibling Names (Only displayed when customized) -->
+      <div id="card-names-wrap" class="names-section" style="display: none;">
+        <div id="card-to-name" class="to-name-text"></div>
+        <div id="card-from-name" class="from-name-text"></div>
+      </div>
+
+      <!-- Rakhi Graphic -->
+      <div class="rakhi-vector-wrap">
+        <svg class="rakhi-vector-svg" viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
+          <line x1="10" y1="30" x2="80" y2="30" stroke="#ff3b00" stroke-width="4" stroke-linecap="round" />
+          <line x1="10" y1="30" x2="80" y2="30" stroke="#ffd700" stroke-width="2" stroke-dasharray="4,4" />
+          <line x1="140" y1="30" x2="210" y2="30" stroke="#ff3b00" stroke-width="4" stroke-linecap="round" />
+          <line x1="140" y1="30" x2="210" y2="30" stroke="#ffd700" stroke-width="2" stroke-dasharray="4,4" />
+          <circle cx="110" cy="30" r="24" fill="#ffd700" stroke="#b8860b" stroke-width="2" />
+          <circle cx="110" cy="30" r="18" fill="#9b2226" />
+          <circle cx="110" cy="30" r="8" fill="#ffd700" />
+          <circle cx="110" cy="30" r="4" fill="#ffffff" />
+        </svg>
+      </div>
+
+      <!-- Sibling Quote Box -->
+      <div class="quote-box-wrap">
+        <p id="card-quote-text" class="quote-box-text">
+          "Dear Sibling, no matter how much we fight over silly things, my life is incomplete without your laughter and love. Happy Raksha Bandhan!"
+        </p>
+        <button id="btn-cycle-quote" class="btn-change-quote-act">
+          &#x1F3B2; Change Quote
+        </button>
+      </div>
+
+      <!-- PRIMARY 'CREATE CARD FOR SIBLING' BUTTON JUST AFTER QUOTES -->
+      <button id="btn-open-create-modal" class="btn-primary-create">
+        &#x2728; Create a Card for Sibling
+      </button>
+
+      <!-- Actions Buttons Stack -->
+      <div class="actions-grid">
+        <!-- 1. HERO BUTTON: WHATSAPP -->
+        <button id="btn-share-whatsapp" class="app-btn btn-share-wa-hero">
+          &#x1F4AC; Share on WhatsApp
+        </button>
+
+        <!-- 2. SHARE TO OTHER APPS & COPY LINK -->
+        <div class="actions-row">
+          <button id="btn-share-all" class="app-btn btn-share-multi">
+            &#x1F4F1; Share to Other Apps
+          </button>
+          <button id="btn-copy-link" class="app-btn btn-copy-url">
+            &#x1F517; Copy Link
+          </button>
+        </div>
+
+        <!-- 3. DOWNLOAD STORY CARD -->
+        <button id="btn-download-image" class="app-btn btn-download-png">
+          &#x1F5BC;&#xFE0F; Download Story Card (9:16 PNG)
+        </button>
+      </div>
+
+      <button id="btn-replay-unbox" class="replay-link-btn">
+        &#x1F381; Replay Surprise Unbox
+      </button>
+
+    </div>
+
+  </main>
+
+  <!-- Create New Card Modal -->
+  <div id="create-modal" class="sheet-backdrop">
+    <div class="sheet-card">
+      <button id="btn-close-modal" class="sheet-close-btn">&#x2715;</button>
+      <h3 class="sheet-title">Create Custom Wish Card</h3>
+
+      <div class="form-group-item">
+        <label for="modal-input-to">Wishing To (Sibling's Name):</label>
+        <input type="text" id="modal-input-to" class="form-text-input" placeholder="e.g. Priya" />
+      </div>
+
+      <div class="form-group-item">
+        <label for="modal-input-from">From (Your Name):</label>
+        <input type="text" id="modal-input-from" class="form-text-input" placeholder="e.g. Rahul" />
+      </div>
+
+      <!-- Background Theme & Custom Background Image -->
+      <div class="form-group-item">
+        <label>Card Background Theme (Optional):</label>
+        <div class="bg-presets-row">
+          <button type="button" class="bg-preset-btn bg-p1 active" data-bg="crimson">Crimson</button>
+          <button type="button" class="bg-preset-btn bg-p2" data-bg="saffron">Saffron</button>
+          <button type="button" class="bg-preset-btn bg-p3" data-bg="midnight">Midnight</button>
+          <button type="button" class="bg-preset-btn bg-p4" data-bg="rosegold">Rose</button>
+        </div>
+
+        <input type="file" id="modal-input-bg" accept="image/*" style="display: none;" />
+        <label for="modal-input-bg" class="upload-touch-btn" style="background: rgba(255, 153, 51, 0.2);">
+          &#x1F5BC;&#xFE0F; Upload Custom Background Photo
+        </label>
+        <div id="modal-bg-name" style="font-size: 0.78rem; color: #ff9933; margin-top: 4px; font-weight: 600;"></div>
+      </div>
+
+      <div class="form-group-item">
+        <label for="modal-input-quote">Custom Wish / Message:</label>
+        <textarea id="modal-input-quote" class="form-textarea-input" rows="3" placeholder="Write your heartfelt message here..."></textarea>
+      </div>
+
+      <!-- Direct in-flow Save & Preview Button -->
+      <button id="btn-generate-card" class="btn-primary-create" style="margin-top: 1.2rem; min-height: 52px;">
+        &#x2728; Save &amp; Preview Card
+      </button>
+    </div>
+  </div>
+
+  <!-- Multi-App Share Options Sheet (Instagram, Snapchat, Facebook, SMS) -->
+  <div id="share-modal" class="sheet-backdrop">
+    <div class="sheet-card">
+      <button id="btn-close-share-modal" class="sheet-close-btn">&#x2715;</button>
+      <h3 class="sheet-title">Share to Other Apps</h3>
+      <p style="font-size: 0.88rem; color: #fdf0d5; text-align: center; margin-bottom: 0.6rem;">
+        Choose where to share your Rakhi greeting:
+      </p>
+
+      <div class="share-apps-list">
+        <!-- Instagram -->
+        <button id="btn-share-modal-insta" class="share-app-pill pill-insta">
+          &#x1F4F8; Instagram
+        </button>
+
+        <!-- Snapchat -->
+        <button id="btn-share-modal-snap" class="share-app-pill pill-snap">
+          &#x1F47B; Snapchat
+        </button>
+
+        <!-- Facebook / Messenger -->
+        <button id="btn-share-modal-fb" class="share-app-pill pill-fb">
+          &#x1F465; Facebook
+        </button>
+
+        <!-- SMS / Text Message -->
+        <button id="btn-share-modal-sms" class="share-app-pill pill-sms">
+          &#x1F4F1; SMS / Text
+        </button>
+      </div>
+
+      <button id="btn-share-modal-copy" class="app-btn btn-copy-url" style="margin-top: 0.8rem; min-height: 50px;">
+        &#x1F517; Copy Greeting &amp; Link
+      </button>
+    </div>
+  </div>
+
+  <!-- Image Download & Save Modal -->
+  <div id="image-download-modal" class="sheet-backdrop">
+    <div class="image-preview-modal-card">
+      <button id="btn-close-img-modal" class="sheet-close-btn">&#x2715;</button>
+      <h3 class="sheet-title">&#x1F5BC;&#xFE0F; Story Card Ready!</h3>
+      <p style="font-size: 0.85rem; color: #ffd700; margin-top: 0.2rem; font-weight: 600;">
+        Tap button below or long-press image to save to Photos / Gallery:
+      </p>
+
+      <img id="download-preview-img" class="image-preview-element" alt="Story Card Preview" />
+
+      <a id="btn-direct-download-link" class="app-btn btn-copy-url" download="Happy_Raksha_Bandhan_Story.png" style="text-decoration: none; margin-top: 0.6rem; min-height: 50px;">
+        &#x1F4E5; Save / Download Image
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-msg">Link copied to clipboard!</div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    const DEFAULT_QUOTES = [
+      "Dear Sibling, no matter how much we fight over silly things, my life is incomplete without your laughter and love. Happy Raksha Bandhan! \u{1F496}",
+      "Thank you for always being my shield, my guide, and my biggest supporter. Happy Rakhi! \u{1FA98}",
+      "Happy Raksha Bandhan! I tied the sacred Rakhi, now where is my special gift? Pay up! \u{1F602}",
+      "Distance may keep us miles apart, but the sacred thread of Rakhi keeps our hearts forever united. Happy Raksha Bandhan! \u2728",
+      "May this festival bring endless joy, prosperity, good health and sweet memories. Happy Raksha Bandhan! \u{1F338}"
+    ];
+
+    const BG_THEMES = {
+      crimson: 'radial-gradient(circle at 50% 12%, #4a0d1a 0%, #20040a 60%, #0d0104 100%)',
+      saffron: 'radial-gradient(circle at 50% 12%, #e65100 0%, #3e1b00 60%, #150600 100%)',
+      midnight: 'radial-gradient(circle at 50% 12%, #1a1a40 0%, #0c0c24 60%, #040410 100%)',
+      rosegold: 'radial-gradient(circle at 50% 12%, #800f2f 0%, #3a0014 60%, #150006 100%)'
+    };
+
+    // Initial state
+    let state = {
+      recipient: "",
+      sender: "",
+      customBg: null,
+      bgTheme: "crimson",
+      quoteIndex: 0,
+      quoteText: DEFAULT_QUOTES[0],
+      isOpened: false
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initPetals();
+      initFromUrlHash();
+      renderCard();
+      setupGiftBox();
+      setupModal();
+      setupButtons();
+    });
+
+    // Falling Petals
+    function initPetals() {
+      const container = document.getElementById('petals-container');
+      for (let i = 0; i < 14; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'falling-petal';
+        petal.style.left = `${Math.random() * 95}vw`;
+        petal.style.animationDuration = `${5 + Math.random() * 5}s`;
+        petal.style.animationDelay = `${Math.random() * 5}s`;
+        container.appendChild(petal);
+      }
+    }
+
+    function renderCard() {
+      const namesWrap = document.getElementById('card-names-wrap');
+      const toEl = document.getElementById('card-to-name');
+      const fromEl = document.getElementById('card-from-name');
+      const quoteEl = document.getElementById('card-quote-text');
+
+      // Update background
+      if (state.customBg) {
+        document.body.style.backgroundImage = `url(${state.customBg})`;
+        document.body.style.backgroundSize = 'cover';
+        document.body.style.backgroundPosition = 'center center';
+      } else {
+        const grad = BG_THEMES[state.bgTheme] || BG_THEMES.crimson;
+        document.body.style.backgroundImage = grad;
+      }
+
+      // Sibling Names
+      if (state.recipient || state.sender) {
+        namesWrap.style.display = 'block';
+        if (toEl) toEl.textContent = state.recipient ? `To: ${state.recipient}` : '';
+        if (fromEl) fromEl.textContent = state.sender ? `With Love, ${state.sender} \u2764\uFE0F` : '';
+      } else {
+        namesWrap.style.display = 'none';
+      }
+
+      if (quoteEl) quoteEl.textContent = `"${state.quoteText}"`;
+    }
+
+    function cycleQuote() {
+      state.quoteIndex = (state.quoteIndex + 1) % DEFAULT_QUOTES.length;
+      state.quoteText = DEFAULT_QUOTES[state.quoteIndex];
+      renderCard();
+      showToast("\u2728 Quote changed!");
+    }
+
+    // Gift Box Unboxing
+    function setupGiftBox() {
+      const giftBox = document.getElementById('interactive-gift-box');
+      const unboxHeroScreen = document.getElementById('unbox-hero-screen');
+      const mobileGreetingCard = document.getElementById('mobile-greeting-card');
+      const replayBtn = document.getElementById('btn-replay-unbox');
+
+      if (giftBox) {
+        giftBox.addEventListener('click', () => {
+          if (state.isOpened) return;
+          state.isOpened = true;
+          
+          giftBox.classList.add('opened');
+          
+          setTimeout(() => {
+            if (unboxHeroScreen) unboxHeroScreen.classList.add('hidden');
+            if (mobileGreetingCard) mobileGreetingCard.classList.add('show');
+            fireConfetti();
+          }, 450);
+        });
+      }
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+          state.isOpened = false;
+          giftBox.classList.remove('opened');
+          if (mobileGreetingCard) mobileGreetingCard.classList.remove('show');
+          if (unboxHeroScreen) unboxHeroScreen.classList.remove('hidden');
+        });
+      }
+    }
+
+    // Celebratory Confetti Burst
+    function fireConfetti() {
+      const canvas = document.createElement('canvas');
+      canvas.style.position = 'fixed';
+      canvas.style.top = '0';
+      canvas.style.left = '0';
+      canvas.style.width = '100vw';
+      canvas.style.height = '100vh';
+      canvas.style.pointerEvents = 'none';
+      canvas.style.zIndex = '9999';
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#ffd700', '#ff9933', '#ff0055', '#00f5d4', '#ffffff', '#b7094c'];
+      const particles = [];
+
+      for (let i = 0; i < 75; i++) {
+        particles.push({
+          x: window.innerWidth / 2,
+          y: window.innerHeight / 2 - 40,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.8) * 16,
+          size: Math.random() * 7 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.32;
+          p.life -= 0.018;
+
+          if (p.life > 0) {
+            active = true;
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
+        });
+
+        if (active) {
+          requestAnimationFrame(animate);
+        } else {
+          canvas.remove();
+        }
+      }
+      animate();
+    }
+
+    function setupModal() {
+      const modal = document.getElementById('create-modal');
+      const openBtn = document.getElementById('btn-open-create-modal');
+      const closeBtn = document.getElementById('btn-close-modal');
+      const bgInput = document.getElementById('modal-input-bg');
+      const bgNameLabel = document.getElementById('modal-bg-name');
+      const saveBtn = document.getElementById('btn-generate-card');
+      const presetBtns = document.querySelectorAll('.bg-preset-btn');
+
+      presetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          presetBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.bgTheme = btn.getAttribute('data-bg');
+          state.customBg = null;
+          if (bgNameLabel) bgNameLabel.textContent = '';
+        });
+      });
+
+      if (openBtn) {
+        openBtn.addEventListener('click', () => {
+          document.getElementById('modal-input-to').value = state.recipient;
+          document.getElementById('modal-input-from').value = state.sender;
+          document.getElementById('modal-input-quote').value = state.quoteText;
+          modal.classList.add('active');
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+      }
+
+      // Background photo upload
+      if (bgInput) {
+        bgInput.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (file) {
+            presetBtns.forEach(b => b.classList.remove('active'));
+            try {
+              const objUrl = URL.createObjectURL(file);
+              state.customBg = objUrl;
+              bgNameLabel.textContent = `\u2705 Background: ${file.name}`;
+            } catch (err) {
+              const reader = new FileReader();
+              reader.onload = (ev) => {
+                state.customBg = ev.target.result;
+                bgNameLabel.textContent = `\u2705 Background: ${file.name}`;
+              };
+              reader.readAsDataURL(file);
+            }
+          }
+        });
+      }
+
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          const toVal = document.getElementById('modal-input-to').value.trim();
+          const fromVal = document.getElementById('modal-input-from').value.trim();
+          const quoteVal = document.getElementById('modal-input-quote').value.trim();
+
+          state.recipient = toVal;
+          state.sender = fromVal;
+          if (quoteVal) state.quoteText = quoteVal;
+
+          renderCard();
+          modal.classList.remove('active');
+          
+          if (!state.isOpened) {
+            const giftBox = document.getElementById('interactive-gift-box');
+            if (giftBox) giftBox.click();
+          }
+          
+          showToast("\u2728 Custom Card Created!");
+          fireConfetti();
+        });
+      }
+    }
+
+    function setupButtons() {
+      document.getElementById('btn-cycle-quote').addEventListener('click', cycleQuote);
+      document.getElementById('btn-share-all').addEventListener('click', openShareModal);
+      document.getElementById('btn-share-whatsapp').addEventListener('click', shareWhatsApp);
+      document.getElementById('btn-copy-link').addEventListener('click', copyShareLink);
+      document.getElementById('btn-download-image').addEventListener('click', downloadCardImage);
+
+      // Social Share Sheet buttons
+      document.getElementById('btn-close-share-modal').addEventListener('click', () => {
+        document.getElementById('share-modal').classList.remove('active');
+      });
+      document.getElementById('btn-share-modal-insta').addEventListener('click', shareInstagram);
+      document.getElementById('btn-share-modal-snap').addEventListener('click', shareSnapchat);
+      document.getElementById('btn-share-modal-fb').addEventListener('click', shareFacebook);
+      document.getElementById('btn-share-modal-sms').addEventListener('click', shareSMS);
+      document.getElementById('btn-share-modal-copy').addEventListener('click', copyShareLink);
+
+      // Image modal close
+      document.getElementById('btn-close-img-modal').addEventListener('click', () => {
+        document.getElementById('image-download-modal').classList.remove('active');
+      });
+    }
+
+    function getShareUrl() {
+      const payload = {};
+      if (state.recipient) payload.r = state.recipient;
+      if (state.sender) payload.s = state.sender;
+      if (state.quoteText) payload.q = state.quoteText;
+      if (state.bgTheme) payload.bg = state.bgTheme;
+      if (state.customBg && state.customBg.length < 35000) payload.cb = state.customBg;
+
+      const str = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(payload)))));
+      return `${window.location.origin}${window.location.pathname}#c=${str}`;
+    }
+
+    function getShareText() {
+      const url = getShareUrl();
+      const toText = state.recipient ? ` for ${state.recipient}` : "";
+      const fromText = state.sender ? `from ${state.sender}` : "";
+      const whoText = (toText || fromText) ? ` ${toText} ${fromText}`.trim() : "";
+      return `\u2728 *Happy Raksha Bandhan!* \u{1FA98}\u{1F381}\n${whoText ? whoText + "\n" : ""}Tap here to unbox your special Rakhi surprise:\n\u{1F449} ${url}`;
+    }
+
+    // Bulletproof Clipboard Copy
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg || "\u{1F4CB} Copied to clipboard!");
+        }).catch(() => {
+          fallbackExecCopy(text, successMsg);
+        });
+      } else {
+        fallbackExecCopy(text, successMsg);
+      }
+    }
+
+    function fallbackExecCopy(text, successMsg) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.top = "0";
+      textArea.style.left = "0";
+      textArea.style.width = "2em";
+      textArea.style.height = "2em";
+      textArea.style.padding = "0";
+      textArea.style.border = "none";
+      textArea.style.outline = "none";
+      textArea.style.boxShadow = "none";
+      textArea.style.background = "transparent";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showToast(successMsg || "\u{1F4CB} Copied to clipboard!");
+        } else {
+          prompt("Copy link:", text);
+        }
+      } catch (err) {
+        prompt("Copy link:", text);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function openShareModal() {
+      document.getElementById('share-modal').classList.add('active');
+    }
+
+    function shareWhatsApp() {
+      const text = getShareText();
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // Instagram: Copies wish & link and opens Instagram
+    function shareInstagram() {
+      const text = getShareText();
+      copyTextToClipboard(text, "\u{1F4F8} Wish copied! Opening Instagram...");
+      setTimeout(() => {
+        window.open('https://instagram.com/', '_blank');
+      }, 700);
+    }
+
+    // Snapchat: Copies wish & link and opens Snapchat
+    function shareSnapchat() {
+      const text = getShareText();
+      copyTextToClipboard(text, "\u{1F47B} Wish copied! Opening Snapchat...");
+      setTimeout(() => {
+        window.open('https://snapchat.com/', '_blank');
+      }, 700);
+    }
+
+    // Facebook / Messenger Share
+    function shareFacebook() {
+      const url = getShareUrl();
+      const text = getShareText();
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // SMS Messages
+    function shareSMS() {
+      const text = getShareText();
+      window.open(`sms:?&body=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function copyShareLink() {
+      const url = getShareUrl();
+      copyTextToClipboard(url, "\u{1F517} Personalized Link Copied!");
+    }
+
+    // 9:16 Full Mobile Story Card Export (1080x1920)
+    function downloadCardImage() {
+      showToast("\u23F3 Generating your Story Card...");
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1920;
+      const ctx = canvas.getContext('2d');
+
+      const drawBackgroundAndFinish = () => {
+        ctx.strokeStyle = '#ffd700';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(35, 35, canvas.width - 70, canvas.height - 70);
+
+        ctx.strokeStyle = 'rgba(255, 215, 0, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(50, 50, canvas.width - 100, canvas.height - 100);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ff9933';
+        ctx.font = 'bold 36px sans-serif';
+        ctx.fillText('\u2728 HAPPY RAKSHA BANDHAN \u2728', canvas.width / 2, 160);
+
+        if (state.recipient) {
+          ctx.fillStyle = '#ffd700';
+          ctx.font = 'bold 64px serif';
+          ctx.fillText(`To: ${state.recipient}`, canvas.width / 2, 265);
+        }
+
+        finishCleanRakhiCard();
+      };
+
+      if (state.customBg) {
+        const bgImg = new Image();
+        bgImg.onload = () => {
+          ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = 'rgba(20, 3, 8, 0.55)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          drawBackgroundAndFinish();
+        };
+        bgImg.src = state.customBg;
+      } else {
+        const grad = ctx.createRadialGradient(canvas.width / 2, 400, 50, canvas.width / 2, canvas.height / 2, canvas.height);
+        if (state.bgTheme === 'saffron') {
+          grad.addColorStop(0, '#e65100');
+          grad.addColorStop(0.6, '#3e1b00');
+          grad.addColorStop(1, '#150600');
+        } else if (state.bgTheme === 'midnight') {
+          grad.addColorStop(0, '#1a1a40');
+          grad.addColorStop(0.6, '#0c0c24');
+          grad.addColorStop(1, '#040410');
+        } else if (state.bgTheme === 'rosegold') {
+          grad.addColorStop(0, '#800f2f');
+          grad.addColorStop(0.6, '#3a0014');
+          grad.addColorStop(1, '#150006');
+        } else {
+          grad.addColorStop(0, '#4a0d1a');
+          grad.addColorStop(0.6, '#20040a');
+          grad.addColorStop(1, '#0d0104');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        drawBackgroundAndFinish();
+      }
+
+      const finishCleanRakhiCard = () => {
+        const cx = canvas.width / 2;
+        const cy = state.recipient ? 520 : 440;
+
+        // Big Sacred Rakhi Artwork
+        ctx.strokeStyle = '#ff3b00';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(100, cy);
+        ctx.lineTo(cx - 95, cy);
+        ctx.moveTo(cx + 95, cy);
+        ctx.lineTo(canvas.width - 100, cy);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffd700';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 80, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#9b2226';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 60, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffd700';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Quote Box
+        const quoteY = cy + 220;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+        ctx.fillRect(100, quoteY, canvas.width - 200, 440);
+        ctx.strokeStyle = 'rgba(255, 215, 0, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(100, quoteY, canvas.width - 200, 440);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'italic 40px Georgia, serif';
+        drawWrappedText(ctx, `"${state.quoteText}"`, canvas.width / 2, quoteY + 130, canvas.width - 280, 60);
+
+        if (state.sender) {
+          ctx.fillStyle = '#ffd700';
+          ctx.font = 'bold 56px serif';
+          ctx.fillText(`With Love, ${state.sender} \u2764\uFE0F`, canvas.width / 2, 1720);
+        } else {
+          ctx.fillStyle = '#ffd700';
+          ctx.font = 'bold 50px serif';
+          ctx.fillText(`Celebrating Sibling Love \u2764\uFE0F`, canvas.width / 2, 1720);
+        }
+
+        const dataUrl = canvas.toDataURL('image/png');
+        
+        const previewImg = document.getElementById('download-preview-img');
+        const directLink = document.getElementById('btn-direct-download-link');
+        const imgModal = document.getElementById('image-download-modal');
+
+        if (previewImg) previewImg.src = dataUrl;
+        if (directLink) {
+          directLink.href = dataUrl;
+          directLink.download = state.recipient ? `Rakhi_Story_${state.recipient}.png` : `Happy_Raksha_Bandhan_Story.png`;
+        }
+
+        if (imgModal) imgModal.classList.add('active');
+
+        try {
+          const a = document.createElement('a');
+          a.download = state.recipient ? `Rakhi_Story_${state.recipient}.png` : `Happy_Raksha_Bandhan_Story.png`;
+          a.href = dataUrl;
+          a.click();
+        } catch (e) {}
+
+        showToast("\u{1F5BC}\uFE0F 9:16 Story Card Ready!");
+      };
+    }
+
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let curY = y;
+
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const testWidth = ctx.measureText(testLine).width;
+        if (testWidth > maxWidth && n > 0) {
+          ctx.fillText(line, x, curY);
+          line = words[n] + ' ';
+          curY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, curY);
+    }
+
+    function initFromUrlHash() {
+      const hash = window.location.hash;
+      if (hash && hash.includes('c=')) {
+        try {
+          const data = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(hash.split('c=')[1])))));
+          if (data.r) state.recipient = data.r;
+          if (data.s) state.sender = data.s;
+          if (data.q) state.quoteText = data.q;
+          if (data.bg) state.bgTheme = data.bg;
+          if (data.cb) state.customBg = data.cb;
+        } catch (e) {
+          console.warn("Could not read URL data", e);
+        }
+      }
+    }
+
+    function showToast(msg) {
+      let toast = document.getElementById('toast-msg');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast-msg';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg;
+      toast.className = 'show';
+      setTimeout(() => toast.className = '', 3200);
+    }
+  </script>
+</body>
+</html>
